@@ -1,3 +1,4 @@
+import { Stack } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -9,25 +10,33 @@ import {
 
 const LoginScreen = () => {
   return (
-    <View style={Styles.body}>
-      <View style={Styles.container}>
-        <Text style={Styles.title}>Login</Text>
-        <View style={Styles.inputGroup}>
-          <Text style={Styles.label}>Usuário:</Text>
-          <TextInput style={Styles.input} placeholder="Digite seu usuário" />
-        </View>
-        <View style={Styles.inputGroup}>
-          <Text style={Styles.label}>Senha:</Text>
-          <TextInput style={Styles.input} placeholder="Digite sua Senha" />
-        </View>
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
 
-        <TouchableOpacity style={Styles.button}>
-          <Text style={Styles.buttonText}>Entrar</Text>
-        </TouchableOpacity>
+      <View style={Styles.body}>
+        <View style={Styles.container}>
+          <Text style={Styles.title}>Login</Text>
+          <View style={Styles.inputGroup}>
+            <Text style={Styles.label}>Usuário:</Text>
+            <TextInput style={Styles.input} placeholder="Digite seu usuário" />
+          </View>
+          <View style={Styles.inputGroup}>
+            <Text style={Styles.label}>Senha:</Text>
+            <TextInput
+              style={Styles.input}
+              placeholder="Digite sua Senha"
+              secureTextEntry
+            />
+          </View>
 
-        <Text style={Styles.forgotPassword}>Esqueci minha Senha</Text>
+          <TouchableOpacity style={Styles.button}>
+            <Text style={Styles.buttonText}>Entrar</Text>
+          </TouchableOpacity>
+
+          <Text style={Styles.forgotPassword}>Esqueci minha Senha</Text>
+        </View>
       </View>
-    </View>
+    </>
   );
 };
 
